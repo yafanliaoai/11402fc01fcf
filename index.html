@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食品化學概論 - 課前互動指南</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自定義動畫 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        
+        /* 隱藏元素的通用類 */
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 py-6">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">
+                食品化學概論 <span class="text-blue-600">課前互動指南</span>
+            </h1>
+            <p class="mt-2 text-gray-500">從微觀組成到工業應用的科學解析</p>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-8 flex flex-col md:flex-row gap-8">
+        
+        <!-- Sidebar Navigation -->
+        <div class="w-full md:w-1/3">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sticky top-8">
+                <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4 px-2">
+                    學習路徑
+                </h3>
+                <div class="space-y-2" id="sidebar-menu">
+                    <!-- 選單項目會由 JS 動態更新狀態 -->
+                    <button onclick="goToStep(0)" class="nav-btn w-full flex items-center gap-3 p-3 rounded-xl transition-all text-left bg-blue-50 border border-blue-200 text-blue-700 shadow-sm" data-step="0">
+                        <div class="nav-icon p-2 rounded-lg bg-blue-100 text-blue-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        </div>
+                        <span class="font-medium flex-grow">什麼是食品化學？</span>
+                    </button>
+                    
+                    <button onclick="goToStep(1)" class="nav-btn w-full flex items-center gap-3 p-3 rounded-xl transition-all text-left hover:bg-gray-50 text-gray-600 border border-transparent" data-step="1">
+                        <div class="nav-icon p-2 rounded-lg bg-gray-100 text-gray-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15"></path><path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"></path><path d="M14 9h4"></path></svg>
+                        </div>
+                        <span class="font-medium flex-grow">食品裡面有什麼？</span>
+                    </button>
+
+                    <button onclick="goToStep(2)" class="nav-btn w-full flex items-center gap-3 p-3 rounded-xl transition-all text-left hover:bg-gray-50 text-gray-600 border border-transparent" data-step="2">
+                        <div class="nav-icon p-2 rounded-lg bg-gray-100 text-gray-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9a4 4 0 0 0-2 7.5"></path><path d="M12 3v2"></path><path d="M6.6 18.4l-1.4 1.4"></path><path d="M20 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path><path d="M4 13H2"></path><path d="M6.6 7.6 5.2 6.2"></path></svg>
+                        </div>
+                        <span class="font-medium flex-grow">加工與貯藏的化學變化</span>
+                    </button>
+
+                    <button onclick="goToStep(3)" class="nav-btn w-full flex items-center gap-3 p-3 rounded-xl transition-all text-left hover:bg-gray-50 text-gray-600 border border-transparent" data-step="3">
+                        <div class="nav-icon p-2 rounded-lg bg-gray-100 text-gray-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                        </div>
+                        <span class="font-medium flex-grow">變化對食品的影響</span>
+                    </button>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="mt-8 px-2">
+                    <div class="flex justify-between text-xs font-medium text-gray-500 mb-2">
+                        <span>探索進度</span>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="progress-bar" class="bg-green-500 h-2 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Panel -->
+        <div class="w-full md:w-2/3 flex flex-col">
+            
+            <!-- 一般步驟的容器 -->
+            <div id="step-container" class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex-grow flex flex-col">
+                <div class="p-8 flex-grow">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div id="step-title-icon" class="p-3 bg-blue-100 text-blue-600 rounded-xl">
+                            <!-- 圖示會由 JS 動態更新 -->
+                        </div>
+                        <h2 id="step-title" class="text-2xl font-bold text-gray-800">
+                            什麼是食品化學？
+                        </h2>
+                    </div>
+                    
+                    <!-- Step 0: Intro -->
+                    <div id="content-0" class="step-content active animate-fade-in space-y-6">
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                            <p class="text-lg text-blue-900 font-medium">
+                                「食品化學是用化學的角度，解析食物組成與變化的科學。」
+                            </p>
+                        </div>
+                        <p class="text-gray-600">在進入課程前，我們先釐清三個基本概念的差異：</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                                <div class="text-emerald-500 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-1">食物 (Foodstuff)</h4>
+                                <p class="text-sm text-gray-500">來自大自然的生物原料，如新鮮蔬果、生肉。</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                                <div class="text-orange-500 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M17 18h1"></path><path d="M12 18h1"></path><path d="M7 18h1"></path></svg>
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-1">食品 (Food)</h4>
+                                <p class="text-sm text-gray-500">經過加工處理後，可供人類直接食用的產品。</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                                <div class="text-purple-500 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15"></path><path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"></path><path d="M14 9h4"></path></svg>
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-1">營養素 (Nutrient)</h4>
+                                <p class="text-sm text-gray-500">構成食物的微觀化學成分，提供能量與維持生命。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Composition -->
+                    <div id="content-1" class="step-content animate-fade-in space-y-6">
+                        <p class="text-gray-600">食品的化學組成可以分為兩大類：天然成分與非天然成分。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-emerald-50 rounded-xl p-5 border border-emerald-100">
+                                <h3 class="font-bold text-emerald-800 mb-3 flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                                    天然成分 (源自生物體)
+                                </h3>
+                                <div class="space-y-3">
+                                    <div>
+                                        <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">無機成分</span>
+                                        <p class="text-sm text-gray-700 mt-1">水分 (Water)、礦物質 (Minerals)</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">有機成分</span>
+                                        <p class="text-sm text-gray-700 mt-1">
+                                            碳水化合物、脂質、蛋白質、維生素、激素、呈味物質等...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-rose-50 rounded-xl p-5 border border-rose-100">
+                                <h3 class="font-bold text-rose-800 mb-3 flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                                    非天然成分 (外部引入)
+                                </h3>
+                                <ul class="space-y-2 text-sm text-gray-700">
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5"></div>
+                                        天然來源 / 人工合成 食品添加物
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5"></div>
+                                        加工中不可避免的汙染物
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5"></div>
+                                        環境汙染物
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Changes -->
+                    <div id="content-2" class="step-content animate-fade-in space-y-6">
+                        <p class="text-gray-600">
+                            從「原料、貯藏、加工到消費」的過程中，食品無時無刻不在發生化學變化：
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 border border-gray-200 rounded-lg bg-white hover:border-blue-400 transition-colors">
+                                <h4 class="font-bold text-gray-800">氧化 (Oxidation)</h4>
+                                <p class="text-xs text-gray-500 mt-1">接觸氧氣導致的變化，如油脂酸敗</p>
+                            </div>
+                            <div class="p-4 border border-gray-200 rounded-lg bg-white hover:border-blue-400 transition-colors">
+                                <h4 class="font-bold text-gray-800">酶促褐變 (Browning)</h4>
+                                <p class="text-xs text-gray-500 mt-1">酵素作用造成的顏色改變，如蘋果切開變色</p>
+                            </div>
+                            <div class="p-4 border border-gray-200 rounded-lg bg-white hover:border-blue-400 transition-colors">
+                                <h4 class="font-bold text-gray-800">脂質降解</h4>
+                                <p class="text-xs text-gray-500 mt-1">水解與氧化作用，破壞脂肪結構</p>
+                            </div>
+                            <div class="p-4 border border-gray-200 rounded-lg bg-white hover:border-blue-400 transition-colors">
+                                <h4 class="font-bold text-gray-800">蛋白質變性</h4>
+                                <p class="text-xs text-gray-500 mt-1">受熱或酸鹼影響，改變蛋白質原本結構</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Attributes -->
+                    <div id="content-3" class="step-content animate-fade-in space-y-6">
+                        <p class="text-gray-600">這些化學變化最終會反映在消費者最在意的五大屬性上：</p>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <div class="w-1/3 font-semibold text-gray-800">質地 (Texture)</div>
+                                <div class="w-2/3 text-sm text-gray-600">失去溶解性、保水力下降、質地變堅韌或軟化</div>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <div class="w-1/3 font-semibold text-gray-800">風味 (Flavor)</div>
+                                <div class="w-2/3 text-sm text-gray-600">出現酸敗、焦味、異味，或產生美味和芳香</div>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <div class="w-1/3 font-semibold text-gray-800">顏色 (Color)</div>
+                                <div class="w-2/3 text-sm text-gray-600">外觀色澤的改變（如褐變）</div>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <div class="w-1/3 font-semibold text-gray-800">營養價值 (Nutritional Value)</div>
+                                <div class="w-2/3 text-sm text-gray-600">營養素的流失或生物利用率改變</div>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <div class="w-1/3 font-semibold text-gray-800">安全性 (Safety)</div>
+                                <div class="w-2/3 text-sm text-gray-600">產生有害物質或降低毒素</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 底部導覽按鈕 -->
+                <div class="bg-gray-50 border-t border-gray-100 p-4 px-8 flex justify-between items-center">
+                    <button id="btn-prev" onclick="handlePrev()" class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-300 cursor-not-allowed" disabled>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> 上一步
+                    </button>
+                    <button id="btn-next" onclick="handleNext()" class="flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg shadow-sm transition-all transform hover:scale-105">
+                        <span id="next-text">下一步</span> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 完成畫面 (預設隱藏) -->
+            <div id="completion-screen" class="hidden bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl shadow-lg border border-blue-500 overflow-hidden flex-grow flex flex-col items-center justify-center p-12 text-center text-white animate-fade-in">
+                <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">恭喜您完成課前導覽！</h2>
+                <p class="text-blue-100 mb-8 max-w-md">
+                    您已經掌握了食品化學的核心框架。現在，您準備好深入探索每個化學反應背後的科學奧秘了嗎？
+                </p>
+                <button onclick="alert('即將進入正式課程註冊或學習系統...')" class="bg-white text-blue-700 hover:bg-blue-50 font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:-translate-y-1">
+                    正式進入課程
+                </button>
+                <button onclick="goToStep(0)" class="mt-4 text-sm text-blue-200 hover:text-white transition-colors">
+                    重新複習
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        const totalSteps = 4;
+        let currentStep = 0;
+        let completedSteps = [];
+
+        const stepData = [
+            {
+                title: "什麼是食品化學？",
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>'
+            },
+            {
+                title: "食品裡面有什麼？",
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15"></path><path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"></path><path d="M14 9h4"></path></svg>'
+            },
+            {
+                title: "加工與貯藏的化學變化",
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9a4 4 0 0 0-2 7.5"></path><path d="M12 3v2"></path><path d="M6.6 18.4l-1.4 1.4"></path><path d="M20 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path><path d="M4 13H2"></path><path d="M6.6 7.6 5.2 6.2"></path></svg>'
+            },
+            {
+                title: "變化對食品的影響",
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>'
+            }
+        ];
+
+        // 包含打勾的 SVG
+        const checkIconSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+
+        function updateUI() {
+            // 處理完成畫面的顯示與隱藏
+            const stepContainer = document.getElementById('step-container');
+            const completionScreen = document.getElementById('completion-screen');
+
+            if (currentStep >= totalSteps) {
+                stepContainer.classList.add('hidden');
+                completionScreen.classList.remove('hidden');
+                completionScreen.classList.add('flex');
+            } else {
+                stepContainer.classList.remove('hidden');
+                completionScreen.classList.add('hidden');
+                completionScreen.classList.remove('flex');
+
+                // 更新標題與圖示
+                document.getElementById('step-title').innerText = stepData[currentStep].title;
+                document.getElementById('step-title-icon').innerHTML = stepData[currentStep].icon;
+
+                // 更新內容顯示
+                for (let i = 0; i < totalSteps; i++) {
+                    const contentDiv = document.getElementById(`content-${i}`);
+                    if (i === currentStep) {
+                        contentDiv.classList.add('active');
+                    } else {
+                        contentDiv.classList.remove('active');
+                    }
+                }
+
+                // 更新按鈕狀態
+                const btnPrev = document.getElementById('btn-prev');
+                if (currentStep === 0) {
+                    btnPrev.disabled = true;
+                    btnPrev.className = "flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-300 cursor-not-allowed";
+                } else {
+                    btnPrev.disabled = false;
+                    btnPrev.className = "flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:bg-gray-200";
+                }
+
+                const nextText = document.getElementById('next-text');
+                if (currentStep === totalSteps - 1) {
+                    nextText.innerText = "完成導覽";
+                } else {
+                    nextText.innerText = "下一步";
+                }
+            }
+
+            // 更新側邊欄樣式
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach((btn, index) => {
+                const iconDiv = btn.querySelector('.nav-icon');
+                
+                // 重置基本類別
+                btn.className = "nav-btn w-full flex items-center gap-3 p-3 rounded-xl transition-all text-left";
+                
+                if (index === currentStep) {
+                    // 當前步驟
+                    btn.classList.add('bg-blue-50', 'border', 'border-blue-200', 'text-blue-700', 'shadow-sm');
+                    iconDiv.className = "nav-icon p-2 rounded-lg bg-blue-100 text-blue-600";
+                    iconDiv.innerHTML = stepData[index].icon.replace('width="24"', 'width="20"').replace('height="24"', 'height="20"');
+                } else {
+                    // 非當前步驟
+                    btn.classList.add('hover:bg-gray-50', 'text-gray-600', 'border', 'border-transparent');
+                    
+                    if (completedSteps.includes(index)) {
+                        // 已完成的步驟
+                        iconDiv.className = "nav-icon p-2 rounded-lg bg-green-100 text-green-600";
+                        iconDiv.innerHTML = checkIconSVG;
+                    } else {
+                        // 未完成的步驟
+                        iconDiv.className = "nav-icon p-2 rounded-lg bg-gray-100 text-gray-400";
+                        iconDiv.innerHTML = stepData[index].icon.replace('width="24"', 'width="20"').replace('height="24"', 'height="20"');
+                    }
+                }
+            });
+
+            // 更新進度條
+            const progress = Math.round((completedSteps.length / totalSteps) * 100);
+            document.getElementById('progress-text').innerText = `${progress}%`;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        function handleNext() {
+            if (!completedSteps.includes(currentStep)) {
+                completedSteps.push(currentStep);
+            }
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            }
+        }
+
+        function handlePrev() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateUI();
+            }
+        }
+
+        function goToStep(stepIndex) {
+            currentStep = stepIndex;
+            updateUI();
+        }
+
+        // 初始化
+        updateUI();
+    </script>
+</body>
+</html>
